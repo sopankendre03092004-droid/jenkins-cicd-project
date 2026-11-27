@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "mobioos-mixer": {
+      "type": "stdio",
+      "command": "c:\\Users\\sopan\\.mobioos\\bin\\mobioos-mixer.exe",
+      "args": [
+        "agent-mcp",
+        "--repo-root",
+        "${workspaceFolder}"
+      ]
+    }
+  }
+}
