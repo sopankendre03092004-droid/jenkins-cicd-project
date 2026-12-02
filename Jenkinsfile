@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -7,7 +6,6 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 echo 'Getting Terraform code from GitHub'
@@ -23,7 +21,7 @@ pipeline {
 
         stage('Terraform Init') {
             steps {
-                sh 'terraform init'
+                sh 'terraform init -input=false'
             }
         }
 
@@ -35,15 +33,14 @@ pipeline {
 
         stage('Terraform Plan') {
             steps {
-                sh 'terraform plan'
+                sh 'terraform plan -out=tfplan -input=false'
             }
         }
 
         stage('Terraform Apply') {
             steps {
-                sh 'terraform apply'
+                sh 'terraform apply -input=false tfplan'
             }
         }
     }
 }
-
