@@ -38,6 +38,15 @@ pipeline {
             }
         }
 
+        stage('Approval') {
+             steps {
+                 input message: 'Review Terraform Plan. Do you want to apply?',
+                     ok: 'Yes, Apply'
+    }
+}
+
+
+
         stage('Terraform Apply') {
             steps {
                 sh 'terraform apply -input=false tfplan'
